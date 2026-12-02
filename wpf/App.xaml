@@ -1,0 +1,82 @@
+<Application x:Class="SmartKhataPlotManager.App"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ >
+ <Application.Resources>
+  <SolidColorBrush x:Key="AppBg" Color="#F3F8F5"/>
+  <SolidColorBrush x:Key="SidebarBg" Color="#075E46"/>
+  <SolidColorBrush x:Key="Surface" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="Surface2" Color="#EAF5F0"/>
+  <SolidColorBrush x:Key="InputBg" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="Line" Color="#D5E5DE"/>
+  <SolidColorBrush x:Key="AltRow" Color="#F5FAF7"/>
+  <SolidColorBrush x:Key="HeaderBg" Color="#E7F3EE"/>
+  <SolidColorBrush x:Key="TextMain" Color="#15342B"/>
+  <SolidColorBrush x:Key="TextMuted" Color="#61766E"/>
+  <SolidColorBrush x:Key="Accent" Color="#18A57D"/>
+  <SolidColorBrush x:Key="AccentDark" Color="#087354"/>
+  <SolidColorBrush x:Key="Danger" Color="#EF5350"/>
+  <SolidColorBrush x:Key="Profit" Color="#16B88E"/>
+  <SolidColorBrush x:Key="Warning" Color="#F5A524"/>
+
+  <Style x:Key="Card" TargetType="Border">
+   <Setter Property="Background" Value="{DynamicResource Surface}"/><Setter Property="BorderBrush" Value="{DynamicResource Line}"/><Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="14"/><Setter Property="Padding" Value="20"/>
+  </Style>
+
+  <Style TargetType="TextBlock">
+   <Setter Property="FontFamily" Value="Segoe UI"/><Setter Property="Foreground" Value="{DynamicResource TextMain}"/>
+  </Style>
+  <Style x:Key="PageTitle" TargetType="TextBlock">
+   <Setter Property="FontSize" Value="25"/><Setter Property="FontWeight" Value="SemiBold"/>
+  </Style>
+  <Style x:Key="SectionTitle" TargetType="TextBlock">
+   <Setter Property="FontSize" Value="17"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="0,0,0,18"/>
+  </Style>
+  <Style x:Key="FieldLabel" TargetType="TextBlock">
+   <Setter Property="FontSize" Value="12"/><Setter Property="Foreground" Value="{DynamicResource TextMuted}"/><Setter Property="Margin" Value="0,0,0,6"/>
+  </Style>
+  <Style TargetType="TextBox">
+   <Setter Property="Height" Value="40"/><Setter Property="Padding" Value="11,7"/>
+   <Setter Property="Background" Value="{DynamicResource InputBg}"/><Setter Property="Foreground" Value="{DynamicResource TextMain}"/>
+   <Setter Property="BorderBrush" Value="{DynamicResource Line}"/><Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="FontSize" Value="13"/><Setter Property="CaretBrush" Value="{DynamicResource Accent}"/>
+   <Setter Property="SelectionBrush" Value="{DynamicResource AccentDark}"/>
+   <Setter Property="VerticalContentAlignment" Value="Center"/>
+   <!-- TextBox applies Padding to its content host; adding host Margin doubles it. -->
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TextBox"><Border x:Name="InputBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="7"><ScrollViewer x:Name="PART_ContentHost"/></Border><ControlTemplate.Triggers><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="InputBorder" Property="BorderBrush" Value="{DynamicResource Accent}"/><Setter TargetName="InputBorder" Property="BorderThickness" Value="1.5"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="InputBorder" Property="Opacity" Value="0.55"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+   <Style.Triggers><Trigger Property="AcceptsReturn" Value="True"><Setter Property="VerticalContentAlignment" Value="Top"/><Setter Property="VerticalScrollBarVisibility" Value="Auto"/></Trigger></Style.Triggers>
+  </Style>
+  <Style TargetType="ComboBox">
+   <Setter Property="Height" Value="40"/><Setter Property="Padding" Value="8,5"/>
+   <Setter Property="Background" Value="{DynamicResource InputBg}"/><Setter Property="Foreground" Value="#18201E"/>
+   <Setter Property="BorderBrush" Value="{DynamicResource Line}"/><Setter Property="FontSize" Value="13"/>
+  </Style>
+  <Style TargetType="DatePicker">
+   <Setter Property="Height" Value="40"/><Setter Property="Background" Value="{DynamicResource InputBg}"/><Setter Property="Foreground" Value="{DynamicResource TextMain}"/>
+  </Style>
+  <Style x:Key="ModernButton" TargetType="Button">
+   <Setter Property="Height" Value="40"/><Setter Property="MinWidth" Value="116"/><Setter Property="Padding" Value="18,0"/><Setter Property="Foreground" Value="White"/>
+   <Setter Property="Background" Value="{DynamicResource AccentDark}"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Template">
+    <Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="8"><TextBlock Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" FontWeight="{TemplateBinding FontWeight}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Opacity" Value="0.88"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter TargetName="Bd" Property="Opacity" Value="0.72"/><Setter TargetName="Bd" Property="RenderTransform"><Setter.Value><ScaleTransform ScaleX="0.985" ScaleY="0.985"/></Setter.Value></Setter></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="DangerButton" TargetType="Button" BasedOn="{StaticResource ModernButton}"><Setter Property="Background" Value="{DynamicResource Danger}"/></Style>
+  <Style x:Key="NavButton" TargetType="RadioButton">
+   <Setter Property="Height" Value="46"/><Setter Property="Margin" Value="12,2"/><Setter Property="Padding" Value="17,0"/>
+   <Setter Property="Foreground" Value="#D8EEE6"/><Setter Property="FontSize" Value="13"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton"><Grid><Border x:Name="NavBd" Background="Transparent" CornerRadius="10" Padding="{TemplateBinding Padding}"><TextBlock x:Name="NavText" Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" FontSize="{TemplateBinding FontSize}" VerticalAlignment="Center"/></Border><Border x:Name="ActiveBar" Width="3" Height="22" CornerRadius="2" Background="White" HorizontalAlignment="Left" VerticalAlignment="Center" Visibility="Collapsed"/></Grid><ControlTemplate.Triggers><Trigger Property="IsChecked" Value="True"><Setter TargetName="NavBd" Property="Background" Value="#14785D"/><Setter TargetName="NavText" Property="Foreground" Value="White"/><Setter TargetName="ActiveBar" Property="Visibility" Value="Visible"/></Trigger><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="NavBd" Property="Background" Value="#0F6D53"/><Setter TargetName="NavText" Property="Foreground" Value="White"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="DataGrid">
+   <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="{DynamicResource TextMain}"/>
+   <Setter Property="BorderThickness" Value="0"/><Setter Property="GridLinesVisibility" Value="All"/><Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource Line}"/><Setter Property="VerticalGridLinesBrush" Value="{DynamicResource Line}"/>
+   <Setter Property="RowBackground" Value="Transparent"/><Setter Property="AlternatingRowBackground" Value="{DynamicResource AltRow}"/>
+   <Setter Property="AutoGenerateColumns" Value="True"/><Setter Property="HeadersVisibility" Value="Column"/><Setter Property="RowHeight" Value="40"/><Setter Property="FontSize" Value="12"/>
+   <Setter Property="CanUserAddRows" Value="False"/><Setter Property="CanUserDeleteRows" Value="False"/><Setter Property="IsReadOnly" Value="True"/>
+   <Setter Property="SelectionMode" Value="Single"/><Setter Property="SelectionUnit" Value="FullRow"/><Setter Property="CanUserReorderColumns" Value="True"/><Setter Property="CanUserResizeColumns" Value="True"/><Setter Property="EnableRowVirtualization" Value="True"/>
+   <Setter Property="ColumnHeaderStyle"><Setter.Value><Style TargetType="DataGridColumnHeader"><Setter Property="Height" Value="43"/><Setter Property="Padding" Value="12,0"/><Setter Property="Background" Value="{DynamicResource HeaderBg}"/><Setter Property="Foreground" Value="{DynamicResource TextMuted}"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="BorderThickness" Value="0,0,0,1"/><Setter Property="BorderBrush" Value="{DynamicResource Line}"/></Style></Setter.Value></Setter>
+   <Setter Property="CellStyle"><Setter.Value><Style TargetType="DataGridCell"><Setter Property="Padding" Value="12,0"/><Setter Property="BorderThickness" Value="0"/><Setter Property="VerticalContentAlignment" Value="Center"/><Style.Triggers><Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#28584D"/><Setter Property="Foreground" Value="White"/></Trigger></Style.Triggers></Style></Setter.Value></Setter>
+  </Style>
+ </Application.Resources>
+</Application>
